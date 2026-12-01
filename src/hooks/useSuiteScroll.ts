@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-const stepCount = 3;
+// Reserve the last 44% of the pinned scroll for reading the completed diagram.
+const stepStarts = [0, 0.28, 0.56] as const;
 
 /** The page scrolls normally. A sticky frame stays put while its trailing space passes. */
 export function useSuiteScroll() {
@@ -21,7 +22,7 @@ export function useSuiteScroll() {
       if (!pin.current) return;
       const { inset, travel } = pin.current;
       const progress = (inset - story!.getBoundingClientRect().top) / travel;
-      setActiveStep(Math.max(0, Math.min(stepCount - 1, Math.floor(progress * stepCount))));
+      setActiveStep(stepStarts.reduce<number>((step, start, index) => progress >= start ? index : step, 0));
     }
     function queueSync() {
       if (pin.current && !raf) raf = requestAnimationFrame(syncStep);
@@ -59,8 +60,9 @@ export function useSuiteScroll() {
     if (pin.current && story && activeStep !== index) {
       const { inset, travel } = pin.current;
       const target = window.scrollY + story.getBoundingClientRect().top - inset;
-      const position = index === 0 ? 0 : (index + 0.2) / stepCount;
-      window.scrollTo({ top: target + position * travel, behavior: "instant" });
+      // Land just inside the selected interval despite scroll-position rounding.
+      const offset = index === 0 ? 0 : stepStarts[index] * travel + 1;
+      window.scrollTo({ top: target + offset, behavior: "instant" });
     }
     setActiveStep(index);
   }

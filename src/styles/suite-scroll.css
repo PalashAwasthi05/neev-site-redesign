@@ -3,7 +3,7 @@
 .process-story[data-pinned]::after {
   content: "";
   display: block;
-  height: clamp(480px, 115svh, 1060px);
+  height: clamp(600px, 145svh, 1360px);
 }
 .process-story[data-pinned] .process-content {
   position: sticky;
