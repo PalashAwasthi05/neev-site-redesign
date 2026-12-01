@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement, useEffect, useRef, useState, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import "@/styles/editorial-details.css";
 
 function textOf(node: ReactNode): string {
@@ -40,7 +40,7 @@ export default function ArticleSections({ children, supplemental, policy = false
 
   const entries: { label: string; id: string }[] = [];
   const content = Children.map(children, child => {
-    if (!isValidElement(child)) return child;
+    if (!isValidElement<HTMLAttributes<HTMLElement>>(child)) return child;
     if (child.type === "ul") {
       const items = Children.toArray(child.props.children);
       const labeled = items.length > 1 && items.every(item => {
