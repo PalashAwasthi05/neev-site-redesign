@@ -1,0 +1,147 @@
+/* Editorial text-and-image spreads within the product stories. */
+.interior-site .solution-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  width: 100%;
+  margin: 0 auto;
+}
+.interior-site .solution-spread:not(:last-child) { margin-bottom: clamp(38px, 5vw, 72px); }
+.interior-site .solution-spread-copy > div { margin: 0; padding: 0; max-width: none; text-align: left; }
+.interior-site .solution-spread-copy :is(h2,h3,p) { text-align: left; }
+.interior-site .solution-spread-copy > div > div:not(.grid) { margin-inline: 0; }
+.interior-site .solution-spread-copy p { max-width: 64ch; }
+.interior-site .solution-spread-copy p:last-child { margin-bottom: 0; }
+.interior-site .solution-spread-art { grid-column: 2; grid-row: 1; min-width: 0; }
+.interior-site .solution-spread[data-reverse] .solution-spread-art { grid-column: 1; }
+.interior-site .solution-spread[data-reverse] .solution-spread-copy { grid-column: 2; }
+.interior-site .solution-spread[data-ink] { background: #191b1b; gap: 0; }
+.interior-site .solution-spread[data-ink] .solution-spread-copy { padding: clamp(26px,4vw,58px); }
+.interior-site .solution-spread[data-ink] .solution-spread-copy :is(h2,h3,strong) { color: #fafafa; }
+.interior-site .solution-spread[data-ink] .solution-spread-copy :is(p,li) { color: #d5d7d6; }
+.interior-site .solution-spread[data-ink] .solution-spread-copy a { color: inherit; }
+.interior-site .solution-spread[data-ink] .solution-spread-art:has(.solution-photo) { height: 100%; }
+.solution-photo { margin: 0; height: 100%; background: #eeefec; overflow: hidden; }
+.solution-photo img { display: block; width: 100%; height: 100%; aspect-ratio: 3/2; object-fit: cover; }
+.solution-exhibit {
+  --signal: #52bfc8;
+  position: relative; isolation: isolate; display: grid; margin: 0; min-width: 0;
+  padding: clamp(22px, 3.5vw, 50px); min-height: clamp(230px,25vw,365px);
+  overflow: hidden; align-content: center; color: #29302e;
+  background: #eeefec; background-image: radial-gradient(#c8cbc7 .7px, transparent .8px); background-size: 8px 8px;
+  font-size: .95rem; line-height: 1.4; font-weight: 500;
+}
+.solution-exhibit span, .solution-exhibit strong { line-height: 1.25; }
+.solution-exhibit svg { fill: none; stroke: currentColor; }
+.sap-access { grid-template-columns: minmax(0,.95fr) minmax(24px,.5fr) minmax(0,1fr); align-items:center; }
+.access-protocols { display:grid; gap:8px; }
+.access-protocols span { display:block; padding:7px 10px; border:1px solid #bdc3bd; background:#fafbf9; font:500 .84rem/1.4 ui-monospace,monospace; }
+.access-wires { width:100%; height:100%; stroke-width:1.3; color:#818884; }
+.solution-exhibit .exhibit-signal { stroke:var(--signal); stroke-width:2; }
+.access-vault { display:grid; place-items:center; gap:13px; text-align:center; background:#252928; border:1px solid #535955; padding:26px 8px 18px; color:#f1f2ef; }
+.vault-face { width:min(70px,77%); display:grid; place-items:center; gap:4px; }
+.vault-face svg { width:30px;height:30px; margin-bottom:7px; stroke-width:1.4; }
+.vault-face i { width:100%; height:3px; background:#777e78; }
+.access-vault span,.report-title,.workbook-title { font-size:clamp(.85rem,1.2vw,1.05rem); }
+.job-sequence { background:#292c2b; }
+.sequence-paper,.workbook-sheet { background:#fafbf8; border:1px solid #aeb4ae; box-shadow:4px 6px 0 #cdd0cb, 4px 6px 0 1px #a8ada7; padding:clamp(14px,2.2vw,28px); }
+.sequence-paper { box-shadow:4px 6px 0 #454a47, 4px 6px 0 1px #717971; }
+.workbook-title { display:flex; align-items:center; gap:10px; padding-bottom:16px; border-bottom:1px solid #b8bcb7; color:#222825; font-weight:550; }
+.workbook-title svg,.report-sources svg,.capacity-row svg,.service-measure svg { width:20px;height:20px; flex:none; stroke-width:1.5; }
+.sequence-row { display:grid; grid-template-columns:60px 1fr; align-items:center; gap:12px; }
+.sequence-row span,.report-sources span,.workbook-table span { font:500 .82rem/1.45 ui-monospace,monospace; }
+.sequence-schedule { margin-top:14px; }
+.sequence-track { position:relative; height:39px; border-bottom:1px solid #d1d4ce; background:repeating-linear-gradient(90deg,#d7dad6 0 1px,transparent 1px 12.5%); }
+.sequence-event { position:absolute; top:15px; height:10px; width:27%; background:#535c57; border-right:3px solid #404944; }
+.event-0 { left:0; }.event-1 { left:29%; width:36%; background:#a4aaa5; }.event-2 { left:67%; width:29%; background:var(--signal); border-color:#30949c; }
+.monitor-spread { background:#1b201e; color:#e3e6e1; }
+.report-sources { display:flex; justify-content:space-between; gap:10px; }
+.report-sources span { display:flex; align-items:center; gap:6px; padding:8px; border:1px solid #626b63; background:#2a302d; }
+.report-sources svg { width:15px; }
+.report-feed { border-inline:1px solid #8e9790; border-bottom:1px solid #8e9790; height:16px; position:relative; margin:0 18% 14px; }
+.report-feed::after { content:""; position:absolute; left:50%; top:100%; height:15px; border-left:1px solid var(--signal); }
+.report-surface { border:1px solid #707a73; padding:13px 15px; background:#242a26; }
+.report-title { margin-bottom:10px; font-weight:500; }.report-chart { background:repeating-linear-gradient(0deg,#4a504d 0 1px,transparent 1px 25%); }
+.report-chart svg { width:100%; height:clamp(54px,6vw,90px); stroke:#9ca49e; stroke-width:1.5; }
+.workbook-table { display:grid; margin-top:8px; }
+.workbook-table > div { display:grid; align-items:center; grid-template-columns:minmax(110px,1fr) repeat(3,minmax(12px,.28fr)); gap:8px; min-height:28px; border-bottom:1px solid #d3d6cf; }
+.workbook-table i { height:5px; background:#d1d6cd; }.workbook-table .cell-accent { background:var(--signal); }
+.capacity-exhibit,.service-footprint { background:#232725; color:#f7f7f4; gap:24px; }
+.capacity-row > div:first-child { display:flex; align-items:center; gap:12px; padding-bottom:8px; }
+.capacity-row strong { font-size:clamp(1.7rem,3.7vw,3.4rem); letter-spacing:-.055em; font-weight:400; }
+.capacity-row svg { color:#b8c0ba; }
+.capacity-gauge { height:17px; border:1px solid #687169; background:repeating-linear-gradient(90deg,transparent 0 calc(6.25% - 1px),#515953 calc(6.25% - 1px) 6.25%); }
+.capacity-gauge i { display:block; height:100%; background:#bdc4bc; }.capacity-row:nth-child(2) .capacity-gauge i { background:var(--signal); }
+.service-footprint { grid-template-columns:minmax(90px,1fr) minmax(90px,.75fr); align-items:center; }
+.service-dots { display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(2px,.35vw,5px); }
+.service-dots i { display:block;aspect-ratio:1;background:#c4c8c0; border-radius:1px; }
+.service-dots i[data-saved] { background:transparent; border:1px solid #656e67; }
+.service-measure { display:grid; gap:4px; }.service-measure svg { color:var(--signal); margin-bottom:10px; }.service-measure strong { font-size:clamp(2.5rem,4.5vw,4.25rem); font-weight:400; letter-spacing:-.07em; }
+@media (max-width:820px) {
+  .interior-site .solution-spread { grid-template-columns:minmax(0,1fr); gap:22px; }
+  .interior-site .solution-spread .solution-spread-copy,.interior-site .solution-spread[data-reverse] .solution-spread-copy { grid-column:1; grid-row:1; }
+  .interior-site .solution-spread .solution-spread-art { grid-column:1; grid-row:2; }
+  .solution-photo img { max-height:380px; }
+  .solution-exhibit { min-height:225px; padding:clamp(16px,5vw,35px); }
+}
+
+/* The technical drawings sit on pale gridded plates. The migration print fills the masthead. */
+.interior-site .product-hero-art { min-width: 0; align-self: center; }
+.product-hero-art > .product-visual,.capability-engraving,.legacy-record-specimen {
+  isolation:isolate; overflow:hidden; padding:clamp(12px,2.1vw,34px); border:1px solid #c9ccc6;
+  background-color:#f0f1ed;
+  background-image:linear-gradient(150deg,transparent 62%,#d9ddd622 62%),linear-gradient(#d8dbd677 1px,transparent 1px),linear-gradient(90deg,#d8dbd677 1px,transparent 1px);
+  background-size:100% 100%,32px 32px,32px 32px;
+}
+.product-hero-art > .product-visual::after { content:""; position:absolute; pointer-events:none; inset:10px; border:1px solid #c7cac333; }
+.product-hero-art .product-print img { aspect-ratio: 3 / 2; }
+.product-page[data-page="s4-hana-migration"] .product-hero { padding-bottom:clamp(28px,4vw,58px); }
+.product-page[data-page="s4-hana-migration"] .product-hero-inner { grid-template-columns:1fr; gap:clamp(26px,3vw,48px); }
+.product-page[data-page="s4-hana-migration"] .product-hero-copy { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); align-items:start; column-gap:clamp(30px,6vw,90px); }
+.product-page[data-page="s4-hana-migration"] .product-context { grid-column:1/-1; }
+.product-page[data-page="s4-hana-migration"] .product-hero h1 { grid-column:1; grid-row:2 / 4; }
+.product-page[data-page="s4-hana-migration"] .product-hero-description { grid-column:2; margin:3px 0 17px; }
+.product-page[data-page="s4-hana-migration"] .site-button { justify-self:start; }
+.product-page[data-page="s4-hana-migration"] .product-print img { height:clamp(200px,23vw,330px); object-position:50% 54%; }
+.interior-site section[data-section] .grid:has(> .solution-spread) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.interior-site .grid > .solution-spread { grid-column:1/-1; }
+.interior-site .solution-spread-copy > [data-design="panel"] { border:0; }
+.interior-site .solution-spread-copy > [data-design="panel"] h3 { font-size:clamp(1.7rem,2.7vw,2.7rem);font-weight:400;letter-spacing:-.045em; }
+.interior-site .solution-spread-copy > [data-design="panel"] > div:has(> ul) { margin-top:20px; padding-top:18px; }
+.capability-engraving,.legacy-record-specimen { padding:12px; margin-bottom:22px; }
+.capability-engraving .product-visual svg { height: clamp(155px,17vw,244px); }
+.legacy-record-specimen .product-visual svg { height:clamp(120px,12vw,175px); }
+.consulting-industry-print { margin-bottom:22px; overflow:hidden; }
+.consulting-industry-print img { width:100%; height:clamp(170px,20vw,270px); object-fit:cover; }
+.interior-site[data-page="careers"] .careers-office img { filter:none;transform:none;object-position:50% 54%; }
+@media (max-width:767px) {
+  .product-page[data-page="s4-hana-migration"] .product-hero-copy { display:block; }
+  .product-page[data-page="s4-hana-migration"] .product-hero-description { margin:19px 0 22px; }
+  .product-page[data-page="s4-hana-migration"] .product-print img { height:auto; aspect-ratio:1.7; }
+  .interior-site section[data-section] .grid:has(> .solution-spread) { grid-template-columns:minmax(0,1fr); }
+}
+
+.capacity-gauge[data-upper-bound] i { border-right:5px dashed #252925; }
+.interior-site[data-page="about-us"] .company-origin {
+  display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); align-items:center; gap:clamp(25px,5vw,80px);
+}
+.interior-site .company-origin > div { margin:0; }
+.interior-site .company-origin [data-design="panel"] { padding:0; border:0; }
+.interior-site .company-origin .company-history { margin:0; padding:clamp(24px,3.5vw,50px); background:#f1f2ef; }
+.interior-site .company-origin .company-history h3 { max-width:30ch; font-weight:400; font-size:clamp(1.4rem,2.2vw,2.2rem); letter-spacing:-.04em; }
+.interior-site[data-page="about-us"] .company-origin .history-milestone:last-child img { filter:none; }
+.interior-site[data-page="contact"] .office-print img { filter:none; }
+.interior-site .contact-directory { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:0; }
+.interior-site .contact-directory > [data-design="panel"] { padding:clamp(24px,4.5vw,64px); border:0; background:#f1f2ee !important; }
+.interior-site .contact-directory > [data-design="panel"]:last-child { background:#212422 !important; }
+.interior-site .contact-directory > [data-design="panel"]:last-child :is(h2,p,li,a,svg) { color:#f6f6f4; }
+.interior-site .contact-directory > [data-design="panel"] :is(a[href^="mailto"],a[href^="tel"],a[target="_blank"]) { text-decoration:underline;text-underline-offset:4px;text-decoration-color:#afb7b1; }
+.interior-site .contact-directory li { min-width:0; }
+.interior-site .contact-directory a { overflow-wrap:anywhere; }
+@media (max-width:850px) {
+  .interior-site[data-page="about-us"] .company-origin { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:650px) {
+  .interior-site .contact-directory { grid-template-columns:minmax(0,1fr); }
+}

@@ -1,0 +1,27 @@
+/* The static diagram is complete. A pinned, scroll-driven story assembles it in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .process-story[data-pinned] .suite-assembly {
+    transition: transform 600ms cubic-bezier(.2, .7, .3, 1);
+  }
+
+  .process-story[data-pinned] .suite-visual[data-step="0"] .suite-assembly {
+    transform: translateY(154px);
+  }
+
+  .process-story[data-pinned] .suite-visual[data-step="1"] .suite-assembly {
+    transform: translateY(74px);
+  }
+
+  .process-story[data-pinned] [data-suite-layer] {
+    transition: opacity 420ms ease;
+  }
+
+  .process-story[data-pinned] .suite-visual[data-step="0"] [data-suite-layer="1"],
+  .process-story[data-pinned] .suite-visual[data-step="0"] [data-suite-layer="2"],
+  .process-story[data-pinned] .suite-visual[data-step="1"] [data-suite-layer="2"] {
+    opacity: 0;
+  }
+}
+
+/* The drawing extends past its viewBox during assembly. Only its sibling controls accept input. */
+.suite-drawing { pointer-events: none; }

@@ -1,0 +1,113 @@
+.landing-trust {
+  border-block: 1px solid #dedfdd;
+  background: #fff;
+  scroll-margin-top: 80px;
+}
+
+.landing-trust .trust-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+  grid-template-areas: "intro plate" "records plate";
+  align-items: center;
+  column-gap: clamp(2rem, 7vw, 7rem);
+  row-gap: 2rem;
+}
+
+.landing-trust .trust-intro { grid-area: intro; align-self: end; }
+.landing-trust .trust-intro p {
+  max-width: 42ch;
+  margin-top: 1.35rem;
+  color: #565958;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.landing-trust .trust-plate {
+  grid-area: plate;
+  width: 100%;
+  max-width: 39rem;
+  margin: 0;
+  justify-self: center;
+}
+.landing-trust .trust-plate svg { width: 100%; height: auto; display: block; }
+.landing-trust .trust-labels {
+  font: 15px "Inter", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.025em;
+}
+.landing-trust .trust-announcements {
+  grid-area: records;
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid #d5d7d4;
+}
+.landing-trust .trust-announcements li { border-top: 1px solid #d5d7d4; }
+.landing-trust .trust-announcements a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.1rem;
+  align-items: baseline;
+  padding: 1.05rem 0;
+  color: #202321;
+  text-decoration: none;
+}
+.landing-trust .trust-announcement-title {
+  text-decoration: underline;
+  text-decoration-color: #939c97;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .21em;
+  font-size: 1.17rem;
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.landing-trust .trust-announcements a:hover .trust-announcement-title { text-decoration-color: #202321; }
+.landing-trust .trust-announcements a:focus-visible { outline-color: #1d8086; }
+.landing-trust .trust-scope { color: #555954; font-size: .9rem; }
+
+@media (max-width: 840px) {
+  .landing-trust .trust-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "plate" "records";
+    row-gap: 1.75rem;
+  }
+  .landing-trust .trust-plate { justify-self: start; max-width: 36rem; }
+  .landing-trust .trust-announcements { max-width: 42rem; width: 100%; }
+}
+@media (max-width: 480px) {
+  .landing-trust .trust-labels { font-size: 17px; }
+  .landing-trust .trust-announcements a { flex-direction: column; gap: .2rem; }
+}
+
+/* Give each layer one four-second turn, with a short neutral handoff. */
+.landing-trust .trust-plate { position: relative; --trust-play: paused; }
+.trust-plate[data-motion-running="true"][data-paused="false"] { --trust-play: running; }
+.trust-access { --phase: 0s; }
+.trust-encrypt { --phase: -8s; }
+.trust-monitor { --phase: -4s; }
+.trust-object { --neutral: #737773; color: var(--neutral); }
+.trust-leader { --neutral: #969b95; color: var(--neutral); stroke: currentColor; }
+.trust-accent-stroke { stroke: currentColor; stroke-width: 1.2; }
+.trust-plate .trust-motion-toggle { left: auto; right: 0; bottom: 0; background: white; }
+.trust-plate .trust-motion-toggle svg { width: 16px; height: 16px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .trust-object, .trust-leader {
+    animation: trust-highlight 12s ease-in-out var(--phase) infinite both;
+    animation-play-state: var(--trust-play);
+  }
+  .trust-object {
+    animation-name: trust-highlight, trust-lift;
+  }
+  @keyframes trust-highlight {
+    0%, 33%, 100% { color: var(--neutral); }
+    5%, 27% { color: var(--teal); }
+  }
+  @keyframes trust-lift {
+    0%, 33%, 100% { transform: translateY(0); }
+    5%, 27% { transform: translateY(-3px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trust-access { color: var(--teal); }
+  .trust-plate .trust-motion-toggle { display: none; }
+}

@@ -1,0 +1,66 @@
+.interior-site .prose-blog .technical-article-figure {
+  margin:clamp(24px,4vw,42px) 0; color:#282c29; border:1px solid #c7ccc7; border-radius:3px;
+  background:#f6f7f4; overflow:hidden; font-size:1rem; line-height:1.45;
+}
+.interior-site .prose-blog .technical-article-figure img { display:block; margin:0; width:100%; height:100%; object-fit:cover; border-radius:0; }
+.interior-site .prose-blog .technical-article-figure ol { padding:0; margin:0; list-style:none; }
+.interior-site .prose-blog .technical-article-figure li { margin:0; }
+.interior-site .prose-blog .technical-article-figure b,.interior-site .prose-blog .technical-article-figure strong { color:inherit; }
+
+.interior-site .prose-blog .document-track { display:grid; grid-template-columns:1.4fr 1fr; background:#222623; color:#edf0ec; border-color:#383d39; }
+.document-track img { min-height:220px; object-position:49% 63%; }
+.interior-site .prose-blog .document-track ol { align-self:center; padding:20px clamp(16px,3vw,30px); }
+.document-track li { display:flex; align-items:center; gap:12px; position:relative; padding:6px 0; color:#e4e7e3; }
+.document-track li:before { content:""; flex:none; width:7px; height:7px; border:1px solid #adb7af; border-radius:50%; background:#262d28; }
+.document-track li + li:after { content:""; position:absolute; left:3px; bottom:calc(50% + 4px); width:1px; height:calc(100% - 8px); background:#838c85; }
+.document-track li:last-child:before { background:#6dbabb; border-color:#6dbabb; }
+
+.storage-comparison { display:grid; grid-template-columns:1fr 1fr; }
+.storage-comparison > div { padding:clamp(14px,2.6vw,26px); min-width:0; }
+.storage-comparison > div + div { border-left:1px solid #c9cec7; background:#ecefeb; }
+.storage-comparison b { display:block; font-size:1.3rem; font-weight:500; letter-spacing:-.035em; }
+.storage-comparison svg { display:block; width:100%; max-width:294px; margin:7px auto; stroke:#555e55; stroke-width:1.2; }
+.tray-surface { fill:#f8f9f6; }.tray-side { fill:#d2d8d0; }.tray-slot { fill:#e4e9e2; }.tray-picked { fill:#cee7e4; stroke:#4a9694; }.tray-trace { stroke:#567c74; }
+.storage-comparison span,.storage-comparison strong { display:block; font-size:.9rem; }
+.storage-comparison span { color:#4e554e; padding-bottom:9px; border-bottom:1px solid #bdc5bc; }
+.storage-comparison strong { font-weight:500; padding-top:9px; }
+
+.retirement-plan { display:grid; grid-template-columns:1fr 1fr; }
+.retirement-plan img { min-height:190px; object-position:50% 50%; }
+.interior-site .prose-blog .retirement-plan ol { padding:14px clamp(13px,2.8vw,23px); align-self:center; }
+.retirement-plan li { display:flex; align-items:center; gap:9px; padding:9px 0; font-size:.88rem; line-height:1.3; }
+.retirement-plan li + li { border-top:1px solid #cdd3cb; }
+.retirement-plan li span { min-width:19px; flex:none; text-align:center; color:#4e5c54; font:500 .78rem/1 ui-monospace,monospace; }
+
+.interior-site .prose-blog .monitoring-map { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; column-gap:clamp(40px,6vw,78px); padding:16px 0 0; background-color:#272b28; background-image:radial-gradient(#ffffff16 .7px,transparent .8px); background-size:9px 9px; border-color:#3b433d; color:#f2f5ef; }
+.monitor-inputs { margin-left:clamp(12px,2.5vw,26px); }
+.monitor-inputs span { position:relative; display:block; border:1px solid #737c73; padding:7px 12px; font-size:.9rem; line-height:1.3; background:#2e332f; }
+.monitor-inputs span + span { margin-top:14px; }
+.monitor-inputs span:after { content:""; position:absolute; top:50%; left:100%; width:clamp(16px,3vw,30px); height:calc(50% + 8px); border:solid #87958b; border-width:1px 1px 0 0; border-radius:0 5px 0 0; }
+.monitor-inputs span + span:after { top:auto; bottom:50%; border-width:0 1px 1px 0; border-radius:0 0 5px 0; }
+.monitor-reader { position:relative; display:grid; justify-items:center; text-align:center; margin-right:clamp(12px,2.5vw,26px); padding:4px 0; }
+.monitor-reader:before { content:""; position:absolute; right:100%; top:50%; width:calc(clamp(40px,6vw,78px) - clamp(16px,3vw,30px)); border-top:1px solid #87958b; }
+.monitor-reader svg { stroke:#b4c5b8; stroke-width:1.3; max-width:125px; width:100%; }
+.monitor-reader strong { font-size:.9rem; line-height:1.3; font-weight:500; }
+.interior-site .prose-blog .monitoring-map figcaption { grid-column:1/-1; color:#d1d8d0; margin-top:16px; padding:10px clamp(12px,2.5vw,26px); text-align:left; font-size:.88rem; border-top:1px solid #485148; }
+
+.interior-site .prose-blog .dual-cloud-map { padding:20px clamp(14px,3vw,36px); background:#eff2ed; }
+.interior-site .prose-blog .dual-cloud-map figcaption { margin:0 auto 28px; position:relative; width:fit-content; text-align:center; background:#333a34; border-radius:3px; color:#f5f6f2; padding:8px 20px; font-size:1rem; }
+.dual-cloud-map figcaption:after { content:""; width:1px; height:15px; position:absolute; left:50%; top:100%; background:#818d81; }
+.cloud-branches { display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,2vw,18px); }
+.cloud-branches > div { border:1px solid #b6c1b6; position:relative; padding:clamp(11px,2vw,18px); background:#fafbf8; }
+.cloud-branches > div:before { content:""; position:absolute; bottom:100%; left:50%; width:calc(50% + clamp(5px,1vw,9px) + 1px); height:15px; border:solid #818d81; border-width:1px 0 0 1px; border-radius:5px 0 0; }
+.cloud-branches > div + div:before { left:auto; right:50%; border-width:1px 1px 0 0; border-radius:0 5px 0 0; }
+.cloud-branches span,.cloud-branches small,.cloud-branches strong { display:block; }
+.cloud-branches span { font-size:.8rem; color:#4e5e53; }
+.cloud-branches strong { font-size:1.1rem; letter-spacing:-.03em; font-weight:500; }
+.cloud-branches small { border-top:1px solid #d7ddd6; padding-top:6px; margin-top:6px; font-size:.88rem; line-height:1.35; }
+@media(max-width:515px) {
+  .interior-site .prose-blog .document-track,.retirement-plan { grid-template-columns:1fr; }
+  .interior-site .prose-blog .document-track img,.interior-site .prose-blog .retirement-plan img { aspect-ratio:2.25; height:auto; min-height:0; }
+  .storage-comparison { grid-template-columns:1fr; }
+  .storage-comparison > div + div { border-left:0; border-top:1px solid #c9cec7; }
+  .storage-comparison svg { max-width:235px; }
+  .monitor-inputs span { padding:6px; }
+  .cloud-branches > div { padding:8px; }
+}

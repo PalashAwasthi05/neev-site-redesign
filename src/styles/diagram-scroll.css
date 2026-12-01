@@ -1,0 +1,33 @@
+/* Only the illustrated parts move. Labels, values and controls keep their position. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-diagram-scroll] [data-step="1"] { --diagram-delay: .14; }
+  [data-diagram-scroll] [data-step="2"] { --diagram-delay: .28; }
+  [data-diagram-scroll] [data-step="3"] { --diagram-delay: .42; }
+  [data-diagram-scroll] [data-step="4"] { --diagram-delay: .56; }
+
+  [data-diagram-scroll] [data-draw] {
+    --phase: clamp(0, calc(var(--diagram-progress, 1) * 1.56 - var(--diagram-delay, 0)), 1);
+  }
+
+  [data-diagram-scroll] [data-draw="wire"] {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc((1 - var(--phase)) * .88);
+  }
+
+  [data-diagram-scroll] [data-draw="layer"] {
+    translate: 0 calc((1 - var(--phase)) * 7px);
+    opacity: calc(.7 + .3 * var(--phase));
+  }
+
+  [data-diagram-scroll] [data-draw="fill"] {
+    clip-path: inset(0 calc((1 - var(--phase)) * 72%) 0 0);
+  }
+
+  [data-diagram-scroll] [data-draw="mark"] {
+    opacity: calc(.42 + .58 * var(--phase));
+  }
+
+  .service-dots [data-draw="release"] {
+    background-color: rgb(196 200 192 / calc((1 - var(--phase)) * .45));
+  }
+}

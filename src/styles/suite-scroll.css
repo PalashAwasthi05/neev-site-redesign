@@ -1,0 +1,55 @@
+.process-story { --suite-pin-inset: 92px; }
+.process-story[data-pinned] { overflow-anchor: none; }
+.process-story[data-pinned]::after {
+  content: "";
+  display: block;
+  height: clamp(480px, 115svh, 1060px);
+}
+.process-story[data-pinned] .process-content {
+  position: sticky;
+  top: var(--suite-pin-inset);
+}
+.process-story[data-scroll-layout] .suite-drawing { height: min(59svh, 510px); }
+.process-story[data-scroll-layout] .process-narrative { padding-block: 0; }
+.process-story[data-scroll-layout] .process-description { margin-bottom: 20px; min-height: 0; }
+.process-story[data-scroll-layout] .process-steps li { padding-block: clamp(10px, 1.6svh, 20px); }
+.process-story[data-scroll-layout] .process-steps p { margin-top: 7px; }
+
+@media (max-width: 767px) {
+  .process-story { --suite-pin-inset: 78px; }
+  .process-story[data-scroll-layout] .process-content { padding-top: 12px; }
+  .process-story[data-scroll-layout] .process-layout { gap: 12px; margin-top: 12px; }
+  .process-story[data-scroll-layout] .suite-drawing { height: clamp(160px, 30svh, 290px); }
+  .process-story[data-scroll-layout] .process-description { margin: 0; line-height: 1.55; }
+  .process-story[data-scroll-layout] .process-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 10px;
+    row-gap: 12px;
+  }
+  .process-story[data-scroll-layout] .process-steps li { display: contents; }
+  .process-story[data-scroll-layout] .process-steps li::before,
+  .process-story[data-scroll-layout] .process-step-indicator { display: none; }
+  .process-story[data-scroll-layout] .process-steps h3 {
+    grid-row: 1;
+    border-top: 1px solid #cdcdcd;
+    font-size: clamp(15px, 4vw, 19px);
+  }
+  .process-story[data-scroll-layout] .process-steps .is-active h3 { border-top-color: var(--teal); }
+  .process-story[data-scroll-layout] .process-steps button {
+    min-height: 44px;
+    padding: 7px 0 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+    line-height: 1.25;
+  }
+  /* All descriptions occupy the same cell so the pin has a stable height. */
+  .process-story[data-scroll-layout] .process-steps p {
+    grid-area: 2 / 1 / 3 / -1;
+    margin: 0;
+    padding: 0;
+    visibility: hidden;
+  }
+  .process-story[data-scroll-layout] .process-steps .is-active p { visibility: visible; }
+}

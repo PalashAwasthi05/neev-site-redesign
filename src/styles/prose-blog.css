@@ -1,0 +1,113 @@
+/* Lightweight prose styles for blog post bodies — uses semantic tokens */
+.prose-blog {
+  color: hsl(var(--foreground));
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose-blog > * + * {
+  margin-top: 1.25rem;
+}
+.prose-blog h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.prose-blog h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+.prose-blog h4 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+.prose-blog p {
+  color: hsl(var(--muted-foreground));
+  text-align: justify;
+}
+.prose-blog a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 200ms ease;
+}
+.prose-blog a:hover {
+  opacity: 0.75;
+}
+.prose-blog strong {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+.prose-blog em {
+  font-style: italic;
+}
+.prose-blog ul,
+.prose-blog ol {
+  padding-left: 1.5rem;
+  color: hsl(var(--muted-foreground));
+}
+.prose-blog ul {
+  list-style: disc;
+}
+.prose-blog ol {
+  list-style: decimal;
+}
+.prose-blog li + li {
+  margin-top: 0.5rem;
+}
+.prose-blog blockquote {
+  border-left: 3px solid hsl(var(--primary));
+  padding-left: 1rem;
+  font-style: italic;
+  color: hsl(var(--muted-foreground));
+}
+.prose-blog img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 2rem 0;
+}
+.prose-blog figure {
+  margin: 2rem 0;
+}
+.prose-blog figcaption {
+  text-align: center;
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+  margin-top: 0.5rem;
+}
+.prose-blog table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9375rem;
+}
+.prose-blog th,
+.prose-blog td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-blog th {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+.prose-blog td {
+  color: hsl(var(--muted-foreground));
+}
+.prose-blog hr {
+  border: 0;
+  border-top: 1px solid hsl(var(--border));
+  margin: 2.5rem 0;
+}

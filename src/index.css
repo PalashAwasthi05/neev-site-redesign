@@ -1,0 +1,94 @@
+@import "./styles/prose-blog.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 5.5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5.5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5.5%;
+
+    --primary: 185 60% 54%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 185 60% 80%;
+    --primary-10: 185 60% 54% / 0.1;
+    --primary-20: 185 60% 54% / 0.2;
+    --primary-hover: 185 60% 44%;
+    --primary-subtle: 185 60% 94%;
+    --cta: 339 100% 53%;
+    --cta-foreground: 0 0% 100%;
+    --cta-hover: 339 100% 45%;
+
+    --secondary: 185 20% 70%;
+    --secondary-foreground: 0 0% 5.5%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 29%;
+
+    --accent: 185 60% 54%;
+    --accent-foreground: 0 0% 5.5%;
+
+    --destructive: 350 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 91%;
+    --input: 0 0% 91%;
+    --ring: 185 60% 54%;
+
+    --radius: 0.75rem;
+
+    --gradient-hero: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(249, 252, 253, 1) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(185, 60%, 54%) 0%, hsl(185, 60%, 48%) 100%);
+    --gradient-text: linear-gradient(135deg, hsl(185, 60%, 54%) 0%, hsl(185, 55%, 48%) 100%);
+    --gradient-soft: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 252, 253, 0.95) 100%);
+    
+    --glow-primary: radial-gradient(50% 50% at 50% 50%, rgba(82, 191, 200, 0.08) 0%, rgba(82, 191, 200, 0) 100%);
+    
+    --shadow-soft: 0px 2px 8px rgba(14, 14, 14, 0.04);
+    --shadow-card: 0px 4px 16px rgba(0, 0, 0, 0.06);
+    --shadow-nav: 0px 1px 3px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Justify long-form narrative paragraphs on marketing/solution/static pages.
+     Targets intro & body copy (text-lg / sm:text-lg + leading-relaxed +
+     text-muted-foreground). Compact card/grid text (text-sm / text-base only)
+     is intentionally excluded. */
+  p[class*="text-lg"][class*="leading-relaxed"][class*="text-muted-foreground"]:not(.text-center),
+  p[class*="sm:text-lg"][class*="leading-relaxed"][class*="text-muted-foreground"]:not(.text-center),
+  p[class*="text-muted-foreground"][class*="leading-relaxed"][class*="text-lg"]:not(.text-center),
+  p[class*="text-muted-foreground"][class*="leading-relaxed"][class*="sm:text-lg"]:not(.text-center) {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  /* Never justify paragraphs inside cards (shadcn Card uses bg-card). */
+  .bg-card p,
+  [class*="bg-card"] p {
+    text-align: left;
+  }
+}
+
+
