@@ -34,7 +34,7 @@
 :is(.landing-page, .interior-site) .neev-nav { top: 0; background: hsl(0 0% 100% / .97); border-bottom: 1px solid hsl(var(--border)); backdrop-filter: blur(16px); }
 :is(.landing-page, .interior-site) .neev-nav > div:first-child { max-width: 1600px; padding: 0 48px; }
 :is(.landing-page, .interior-site) .neev-nav > div:first-child > div { height: 80px; padding: 0; background: transparent; border-radius: 0; box-shadow: none; transform: none; }
-:is(.landing-page, .interior-site) .neev-nav img { height: 29px; filter: none; }
+:is(.landing-page, .interior-site) .neev-nav a[aria-label="Neev Home"] img { height: 29px; filter: none; }
 :is(.landing-page, .interior-site) .neev-nav .md\:flex { gap: 30px; }
 :is(.landing-page, .interior-site) .neev-nav .md\:flex > * { margin-left: 0; }
 :is(.landing-page, .interior-site) .neev-nav button, :is(.landing-page, .interior-site) .neev-nav a { font-weight: 500; }
@@ -292,7 +292,7 @@ body:has(.landing-page, .interior-site) #ob-chatbot-iframe { width: min(380px, c
   .landing-page .landing-section h2 { font-size: 39px; }
   :is(.landing-page, .interior-site) .neev-nav > div:first-child { padding: 0 22px; }
   :is(.landing-page, .interior-site) .neev-nav > div:first-child > div { height: 70px; }
-  :is(.landing-page, .interior-site) .neev-nav img { height: 26px; }
+  :is(.landing-page, .interior-site) .neev-nav a[aria-label="Neev Home"] img { height: 26px; }
   :is(.landing-page, .interior-site) #mobile-menu { padding: 0 12px 12px; max-height: calc(100dvh - 70px); }
   :is(.landing-page, .interior-site) #mobile-menu > div { margin-top: 0; border-radius: 3px; }
   :is(.landing-page, .interior-site) #mobile-menu a[href="/contact/"] { display: inline-flex; align-items: center; }

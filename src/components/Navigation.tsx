@@ -1,29 +1,8 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import {
-  CloudArrowUpIcon,
-  ServerStackIcon,
-  UserGroupIcon,
-  BriefcaseIcon,
-  CalculatorIcon,
-  CheckBadgeIcon,
-  CodeBracketSquareIcon,
-  CubeTransparentIcon,
-  CloudIcon,
-  CircleStackIcon,
-  NewspaperIcon,
-  DocumentTextIcon,
-  BookOpenIcon,
-  ChevronDownIcon,
-  ArrowPathIcon,
-  ChartBarIcon,
-  FolderArrowDownIcon,
-  EyeSlashIcon,
-  TrashIcon,
-  ScissorsIcon,
-  LifebuoyIcon,
-} from "@heroicons/react/24/outline";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { caseStudies } from "@/data/caseStudies";
 import neevLogo from "@/assets/logos/neev-full.png";
 import "@/styles/navigation.css";
 
@@ -31,173 +10,187 @@ type NavEntry = {
   title: string;
   description: string;
   href: string;
-  icon: typeof CloudIcon;
   subItems?: NavEntry[];
 };
 
 type Group = "solutions" | "contentSuite" | "resources";
 type Disclosure = { group: Group; pinned: boolean };
 
-const solutionsItems: NavEntry[] = [
-  {
-    icon: CloudArrowUpIcon,
-    title: "S/4HANA Migration",
-    description: "Empower seamless enterprise data management",
-    href: "/s4-hana-migration/"
-  },
-  {
-    icon: ServerStackIcon,
-    title: "Data Archiving as a Service",
-    description: "Integrate archiving inside SAP",
-    href: "/daaas/"
-  },
-  {
-    icon: UserGroupIcon,
-    title: "Consulting",
-    description: "Expert guidance tailored to your needs",
-    href: "/consulting/"
-  },
-  {
-    icon: BriefcaseIcon,
-    title: "Archive Platform",
-    description: "Serverless archiving solution for SAP",
-    href: "/archive-platform/"
-  },
-  {
-    icon: CalculatorIcon,
-    title: "Data Volume Management",
-    description: "Optimize data footprint and boost performance",
-    href: "/data-volume-management-sap/",
-    subItems: [
+type MenuColumn = { label: string; entries: NavEntry[] };
+
+const groups: Record<Group, { columns: MenuColumn[]; featuredStory: string }> = {
+  solutions: {
+    featuredStory: "streamlining-s4hana-migration-large-beverage-bottling-company",
+    columns: [
       {
-        icon: BriefcaseIcon,
-        title: "Data Archiving Solutions",
-        description: "Enterprise archive data solutions for SAP and beyond",
-        href: "/data-archiving-solutions/",
-        subItems: [
+        label: "Archiving & migration",
+        entries: [
           {
-            icon: BriefcaseIcon,
+            title: "S/4HANA Migration",
+            description: "Empower seamless enterprise data management",
+            href: "/s4-hana-migration/"
+          },
+          {
+            title: "Data Archiving as a Service",
+            description: "Integrate archiving inside SAP",
+            href: "/daaas/"
+          },
+          {
             title: "Archive Platform",
             description: "Serverless archiving solution for SAP",
             href: "/archive-platform/"
           },
           {
-            icon: ArrowPathIcon,
-            title: "Archive Automation",
-            description: "Automate your archiving processes",
-            href: "/archive-automation/"
-          }
-        ]
+            title: "Legacy System Decommissioning",
+            description: "Retire systems while preserving access",
+            href: "/decommissioning-legacy-systems/"
+          },
+        ],
       },
       {
-        icon: ChartBarIcon,
-        title: "Data Volume Analysis",
-        description: "Identify system footprint reduction opportunities",
-        href: "/data-volume-management/data-volume-analysis/"
+        label: "Management & automation",
+        entries: [
+          {
+            title: "Data Volume Management",
+            description: "Optimize data footprint and boost performance",
+            href: "/data-volume-management-sap/",
+            subItems: [
+              {
+                title: "Data Archiving Solutions",
+                description: "Enterprise archive data solutions for SAP and beyond",
+                href: "/data-archiving-solutions/",
+                subItems: [
+                  {
+                    title: "Archive Platform",
+                    description: "Serverless archiving solution for SAP",
+                    href: "/archive-platform/"
+                  },
+                  {
+                    title: "Archive Automation",
+                    description: "Automate your archiving processes",
+                    href: "/archive-automation/"
+                  }
+                ]
+              },
+              {
+                title: "Data Volume Analysis",
+                description: "Identify system footprint reduction opportunities",
+                href: "/data-volume-management/data-volume-analysis/"
+              },
+              {
+                title: "Monitoring",
+                description: "Monitor data volume in real-time",
+                href: "/data-volume-management/monitoring/"
+              },
+              {
+                title: "Archive Data Retrieval",
+                description: "Retrieve archived data efficiently",
+                href: "/sap-retrieve-archive-data/"
+              }
+            ]
+          },
+          {
+            title: "Data Governance",
+            description: "End-to-end data governance solutions",
+            href: "/data-governance-compliance/",
+            subItems: [
+              {
+                title: "Data Masking",
+                description: "Protect sensitive data in SAP ECC and S/4HANA",
+                href: "/data-masking-sap-ecc-sap-hana/"
+              },
+              {
+                title: "Data Purging and Disposition",
+                description: "Defensible deletion and retention enforcement",
+                href: "/data-purging-disposition/"
+              },
+              {
+                title: "Data Carve Out",
+                description: "Separate and migrate data for divestitures",
+                href: "/data-carve-out/"
+              }
+            ]
+          },
+          {
+            title: "Document Automation",
+            description: "AI-driven document workflows",
+            href: "/document-automation-solution/"
+          },
+          {
+            title: "Consulting",
+            description: "Expert guidance tailored to your needs",
+            href: "/consulting/"
+          },
+        ],
+      },
+    ],
+  },
+  contentSuite: {
+    featuredStory: "enhancing-sap-data-archiving-with-neevs-cloud-based-solutions",
+    columns: [
+      {
+        label: "Platform overview",
+        entries: [
+          {
+            title: "Neev Content Suite",
+            href: "/neev-content-suite/",
+            description: "Overview of the full product suite"
+          },
+        ],
       },
       {
-        icon: ChartBarIcon,
-        title: "Monitoring",
-        description: "Monitor data volume in real-time",
-        href: "/data-volume-management/monitoring/"
+        label: "Deployment options",
+        entries: [
+          {
+            title: "Content Suite in Cloud",
+            href: "/content-suite-in-cloud/",
+            description: "Cloud-native content management solution"
+          },
+          {
+            title: "Content Suite in SAP",
+            href: "/content-suite-in-sap/",
+            description: "Integrated SAP archiving and content management"
+          },
+        ],
+      },
+    ],
+  },
+  resources: {
+    featuredStory: "how-terrapure-transformed-its-content-management",
+    columns: [
+      {
+        label: "Insights & news",
+        entries: [
+          {
+            title: "Blogs",
+            href: "/blog/",
+            description: "Insights and expertise from our team"
+          },
+          {
+            title: "News",
+            href: "/news/",
+            description: "Latest company updates and announcements"
+          },
+        ],
       },
       {
-        icon: FolderArrowDownIcon,
-        title: "Archive Data Retrieval",
-        description: "Retrieve archived data efficiently",
-        href: "/sap-retrieve-archive-data/"
-      }
-    ]
-  },
-  {
-    icon: CheckBadgeIcon,
-    title: "Data Governance",
-    description: "End-to-end data governance solutions",
-    href: "/data-governance-compliance/",
-    subItems: [
-      {
-        icon: EyeSlashIcon,
-        title: "Data Masking",
-        description: "Protect sensitive data in SAP ECC and S/4HANA",
-        href: "/data-masking-sap-ecc-sap-hana/"
+        label: "Customer resources",
+        entries: [
+          {
+            title: "Case Studies",
+            href: "/case-studies/",
+            description: "Success stories from our clients"
+          },
+          {
+            title: "Customer Support",
+            href: "https://neevdata.atlassian.net/servicedesk/customer/portal/1",
+            description: "Get help from our support team"
+          },
+        ],
       },
-      {
-        icon: TrashIcon,
-        title: "Data Purging and Disposition",
-        description: "Defensible deletion and retention enforcement",
-        href: "/data-purging-disposition/"
-      },
-      {
-        icon: ScissorsIcon,
-        title: "Data Carve Out",
-        description: "Separate and migrate data for divestitures",
-        href: "/data-carve-out/"
-      }
-    ]
+    ],
   },
-  {
-    icon: CodeBracketSquareIcon,
-    title: "Document Automation",
-    description: "AI-driven document workflows",
-    href: "/document-automation-solution/"
-  },
-  {
-    icon: CubeTransparentIcon,
-    title: "Legacy System Decommissioning",
-    description: "Retire systems while preserving access",
-    href: "/decommissioning-legacy-systems/"
-  },
-];
-
-const contentSuiteItems: NavEntry[] = [
-  {
-    icon: CubeTransparentIcon,
-    title: "Neev Content Suite",
-    href: "/neev-content-suite/",
-    description: "Overview of the full product suite"
-  },
-  {
-    icon: CloudIcon,
-    title: "Content Suite in Cloud",
-    href: "/content-suite-in-cloud/",
-    description: "Cloud-native content management solution"
-  },
-  {
-    icon: CircleStackIcon,
-    title: "Content Suite in SAP",
-    href: "/content-suite-in-sap/",
-    description: "Integrated SAP archiving and content management"
-  },
-];
-
-const resourcesItems: NavEntry[] = [
-  {
-    icon: BookOpenIcon,
-    title: "Blogs",
-    href: "/blog/",
-    description: "Insights and expertise from our team"
-  },
-  {
-    icon: NewspaperIcon,
-    title: "News",
-    href: "/news/",
-    description: "Latest company updates and announcements"
-  },
-  {
-    icon: DocumentTextIcon,
-    title: "Case Studies",
-    href: "/case-studies/",
-    description: "Success stories from our clients"
-  },
-  {
-    icon: LifebuoyIcon,
-    title: "Customer Support",
-    href: "https://neevdata.atlassian.net/servicedesk/customer/portal/1",
-    description: "Get help from our support team"
-  },
-];
-
-const groups = { solutions: solutionsItems, contentSuite: contentSuiteItems, resources: resourcesItems };
+};
 const topLinks: { title: string; href?: string; group?: Group }[] = [
   { title: "Home", href: "/" },
   { title: "Solutions", group: "solutions" },
@@ -215,74 +208,73 @@ function includesPage(entries: NavEntry[], path: string): boolean {
   return entries.some(entry => matchesPath(path, entry.href) || (entry.subItems && includesPage(entry.subItems, path)));
 }
 
-function NavDestination({ entry, path, featured = false }: { entry: NavEntry; path: string; featured?: boolean }) {
+function NavDestination({ entry, path }: { entry: NavEntry; path: string }) {
   const external = entry.href.startsWith("https://");
-  const Icon = entry.icon;
   const exact = path.replace(/\/$/, "") === entry.href.replace(/\/$/, "");
-  return (
-    <a href={entry.href} className={`nav-destination${featured ? " nav-destination-feature" : ""}`}
-      data-current={matchesPath(path, entry.href) || undefined} aria-current={exact ? "page" : undefined}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-      {featured ? <span className="nav-feature-print" aria-hidden="true" /> : <Icon className="nav-entry-mark" aria-hidden="true" />}
-      <span className="nav-entry-copy">
-        <span className="nav-entry-title">{entry.title}</span>
-        <span className="nav-entry-description">{entry.description}</span>
-      </span>
-    </a>
-  );
+  return <a href={entry.href} className="nav-destination"
+    data-current={matchesPath(path, entry.href) || undefined} aria-current={exact ? "page" : undefined}
+    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+    <span className="nav-entry-title">{entry.title}</span>
+    <span className="nav-entry-description">{entry.description}</span>
+  </a>;
 }
 
-function EntryList({ entries, path, nested = false }: { entries: NavEntry[]; path: string; nested?: boolean }) {
-  return (
-    <ul className={nested ? "nav-entry-list nav-entry-list-nested" : "nav-entry-list"}>
-      {entries.map(entry => <li key={entry.href}>
-        <NavDestination entry={entry} path={path} />
-        {entry.subItems && <EntryList entries={entry.subItems} path={path} nested />}
-      </li>)}
-    </ul>
-  );
+function RelatedLinks({ entries, path }: { entries: NavEntry[]; path: string }) {
+  return <ul className="nav-related-links">
+    {entries.map(entry => <li key={entry.href}>
+      <NavDestination entry={entry} path={path} />
+      {entry.subItems && <RelatedLinks entries={entry.subItems} path={path} />}
+    </li>)}
+  </ul>;
 }
 
-function SolutionFamily({ entry, path, mobile, expanded, onToggle }: {
-  entry: NavEntry; path: string; mobile: boolean; expanded: boolean; onToggle: () => void;
+function MenuEntry({ entry, path, scope, expanded, onToggle }: {
+  entry: NavEntry; path: string; scope: string; expanded: boolean; onToggle: () => void;
 }) {
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const id = `nav-mobile-family-${entry.href.split("/")[1]}`;
-  return <div className="nav-solution-family" onKeyDown={event => {
-    if (mobile && expanded && event.key === "Escape") {
+  if (!entry.subItems) return <li><NavDestination entry={entry} path={path} /></li>;
+  const id = `nav-${scope}-family-${entry.href.split("/")[1]}`;
+  return <li onKeyDown={event => {
+    if (expanded && event.key === "Escape") {
       event.stopPropagation();
       onToggle();
       toggleRef.current?.focus();
     }
   }}>
-    <div className="nav-family-heading">
+    <div className="nav-family-row">
       <NavDestination entry={entry} path={path} />
-      {mobile && <button ref={toggleRef} type="button" className="nav-family-toggle"
-        aria-label={`Show ${entry.title} pages`} aria-controls={id}
-        aria-expanded={expanded} onClick={onToggle}><ChevronDownIcon aria-hidden="true" /></button>}
+      <button ref={toggleRef} className="nav-family-toggle" type="button" aria-expanded={expanded}
+        aria-label={`Show ${entry.title} pages`} aria-controls={id} onClick={onToggle}>
+        <ChevronDownIcon aria-hidden="true" />
+      </button>
     </div>
-    {mobile ? <div id={id} className="nav-fold" data-open={expanded} aria-hidden={!expanded}
+    <div id={id} className="nav-fold" data-open={expanded} aria-hidden={!expanded}
       {...(!expanded ? { inert: "" } : {})}>
-      <div className="nav-fold-clip"><EntryList entries={entry.subItems!} path={path} /></div>
-    </div> : <EntryList entries={entry.subItems!} path={path} />}
-  </div>;
+      <div className="nav-fold-clip"><RelatedLinks entries={entry.subItems} path={path} /></div>
+    </div>
+  </li>;
 }
 
 function MenuContents({ group, path, mobile = false }: { group: Group; path: string; mobile?: boolean }) {
   const [family, setFamily] = useState<string | null>(null);
-  if (group === "solutions") {
-    return <div className="nav-solutions-index">
-      <EntryList entries={solutionsItems.filter(entry => !entry.subItems)} path={path} />
-      {solutionsItems.filter(entry => entry.subItems).map(entry => <SolutionFamily key={entry.href}
-        entry={entry} path={path} mobile={mobile} expanded={family === entry.href}
-        onToggle={() => setFamily(current => current === entry.href ? null : entry.href)} />)}
-    </div>;
-  }
-  const entries = groups[group];
-  const featured = group === "contentSuite" ? contentSuiteItems[0] : resourcesItems[2];
-  return <div className={`nav-feature-index nav-feature-${group}`}>
-    <NavDestination entry={featured} path={path} featured />
-    <EntryList entries={entries.filter(entry => entry !== featured)} path={path} />
+  const { columns, featuredStory } = groups[group];
+  const story = caseStudies.find(study => study.slug === featuredStory);
+  return <div className="nav-menu-layout">
+    {columns.map(column => <div key={column.label} className="nav-menu-column">
+      <div className="nav-column-label">{column.label}</div>
+      <ul className="nav-menu-links" aria-label={column.label}>
+        {column.entries.map(entry => <MenuEntry key={entry.href} entry={entry} path={path}
+          scope={mobile ? "mobile" : "desktop"} expanded={family === entry.href}
+          onToggle={() => setFamily(current => current === entry.href ? null : entry.href)} />)}
+      </ul>
+    </div>)}
+    {story && <div className="nav-menu-feature">
+      <a className="nav-story-link" href={`/case-studies/${story.slug}/`}>
+        <span className="nav-story-photo"><img src={story.image} alt="" loading="lazy" decoding="async" /></span>
+        <span className="nav-column-label">Case Studies</span>
+        <span className="nav-story-title">{story.title}<ArrowUpRight aria-hidden="true" /></span>
+      </a>
+    </div>}
   </div>;
 }
 
@@ -344,7 +336,7 @@ export default function Navigation() {
 
   function desktopGroup(title: string, group: Group, href?: string) {
     const open = disclosure?.group === group;
-    const active = includesPage(groups[group], path);
+    const active = groups[group].columns.some(column => includesPage(column.entries, path));
     const panelId = `nav-desktop-panel-${group}`;
     return <div key={group} className="nav-junction" data-group={group} data-open={open || undefined}
       onPointerEnter={event => {
@@ -413,7 +405,7 @@ export default function Navigation() {
         const open = disclosure?.group === group;
         return <div key={group}>
           <button type="button" id={`nav-mobile-toggle-${group}`} className="nav-mobile-label" onClick={() => toggle(group)}
-            data-current={includesPage(groups[group], path) || undefined} aria-expanded={open} aria-controls={`nav-mobile-panel-${group}`}>
+            data-current={groups[group].columns.some(column => includesPage(column.entries, path)) || undefined} aria-expanded={open} aria-controls={`nav-mobile-panel-${group}`}>
             {item.title}<ChevronDownIcon aria-hidden="true" />
           </button>
           <div id={`nav-mobile-panel-${group}`} className="nav-fold" data-open={open} aria-hidden={!open}
